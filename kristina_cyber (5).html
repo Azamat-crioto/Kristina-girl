@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KRISTINA CYBER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:'Rajdhani',sans-serif;color:#e8f6ff}
+#bgc{position:fixed;inset:0;z-index:0}
+#scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+#glow{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(0,0,0,.55) 100%)}
+/* BOOT — NIGHT CITY */
+#winboot{position:fixed;inset:0;z-index:100;background:#04030a;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s;font-family:'Orbitron',sans-serif}
+#ncSky{position:absolute;inset:0}
+.nc-sun{position:absolute;left:50%;top:26%;width:min(38vw,240px);height:min(38vw,240px);transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(180deg,#ff9a1f 0%,#ff2ea6 55%,#a1128c 100%);box-shadow:0 0 60px rgba(255,110,40,.55),0 0 120px rgba(255,46,166,.35)}
+.nc-sun::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 14px,#04030a 14px 22px)}
+.nc-grid{position:absolute;left:-50%;right:-50%;bottom:12%;height:38%;transform:perspective(300px) rotateX(62deg);background:repeating-linear-gradient(90deg,rgba(255,46,166,.5) 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,rgba(0,240,255,.4) 0 2px,transparent 2px 34px);animation:gridmove 3s linear infinite}
+@keyframes gridmove{from{background-position:0 0,0 0}to{background-position:0 0,0 34px}}
+#ncCity{position:absolute;bottom:12%;left:0;right:0;height:34%}
+#ncCity svg{width:100%;height:100%;display:block}
+.nc-title{position:relative;z-index:2;font-weight:900;font-size:clamp(26px,8vw,46px);letter-spacing:10px;color:#f7f7f2;text-align:center;text-shadow:0 0 18px rgba(255,46,166,.8),0 0 40px rgba(255,154,31,.5)}
+.nc-sub{position:relative;z-index:2;margin-top:8px;font-size:12px;letter-spacing:6px;color:#00f0ff;text-transform:uppercase;text-align:center;animation:ncblink 1.6s infinite}
+@keyframes ncblink{0%,100%{opacity:1}50%{opacity:.4}}
+#bootmsg{position:relative;z-index:2;margin-top:34px;font-size:13px;letter-spacing:3px;color:#9fd8ff;min-height:18px;text-transform:uppercase;font-family:'Rajdhani',sans-serif}
+#bootbar{position:relative;z-index:2;width:min(70%,260px);height:3px;background:rgba(255,46,166,.2);margin-top:14px;overflow:hidden}
+#bootfill{height:100%;width:0;background:linear-gradient(90deg,#ff2ea6,#ff9a1f);box-shadow:0 0 10px #ff2ea6;transition:width .3s}
+.nc-deco{position:absolute;font-size:10px;letter-spacing:2px;color:rgba(0,240,255,.55);font-family:'Rajdhani',sans-serif}
+.ncd1{top:16px;left:16px}.ncd2{top:16px;right:16px;text-align:right}
+/* LOCK */
+#lock{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0a0a12 0%,#12070a 55%,#05060a 100%)}
+#lock::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(247,181,0,.05) 120px 122px),repeating-linear-gradient(-115deg,transparent 0 160px,rgba(0,240,255,.05) 160px 162px)}
+#lockglitch{font-family:'Orbitron';font-weight:900;font-size:clamp(30px,9vw,52px);letter-spacing:6px;color:#f7f7f2;position:relative;text-align:center}
+#lockglitch::before,#lockglitch::after{content:attr(data-t);position:absolute;inset:0}
+#lockglitch::before{color:#00f0ff;animation:gl1 2.6s infinite;clip-path:inset(20% 0 40% 0)}
+#lockglitch::after{color:#fcee0a;animation:gl2 3.1s infinite;clip-path:inset(55% 0 15% 0)}
+@keyframes gl1{0%,92%,100%{transform:none;opacity:0}93%{transform:translate(-4px,1px);opacity:.9}96%{transform:translate(3px,-1px);opacity:.7}}
+@keyframes gl2{0%,90%,100%{transform:none;opacity:0}91%{transform:translate(4px,-1px);opacity:.9}95%{transform:translate(-3px,1px);opacity:.6}}
+.locksub{margin-top:10px;font-size:12px;letter-spacing:5px;color:#fcee0a;text-transform:uppercase;opacity:.85}
+.lockline{width:min(70%,300px);height:1px;margin:26px 0;background:linear-gradient(90deg,transparent,#fcee0a,transparent);box-shadow:0 0 8px #fcee0a}
+.lockpanel{position:relative;background:rgba(10,8,4,.88);border:1px solid rgba(247,181,0,.55);padding:22px 24px 20px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:0 0 24px rgba(247,181,0,.18),inset 0 0 30px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center}
+.lockpanel::before{content:'СИСТЕМА · ВХОД';position:absolute;top:-9px;left:14px;font-size:10px;letter-spacing:3px;color:#fcee0a;background:#0a0a12;padding:0 8px}
+.lockpanel p{font-size:13px;color:#9fb6c3;letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+#pin{width:120px;background:#0d0b08;border:1px solid rgba(247,181,0,.6);color:#fcee0a;font-family:'Orbitron';font-size:20px;letter-spacing:8px;text-align:center;padding:8px 0 8px 8px;outline:none;text-shadow:0 0 8px rgba(247,181,0,.8)}
+#pin:focus{border-color:#fcee0a;box-shadow:0 0 12px rgba(247,181,0,.45)}
+#pinbtn{margin-top:14px;width:120px;background:transparent;border:1px solid #00f0ff;color:#00f0ff;font-family:'Rajdhani';font-weight:700;font-size:14px;letter-spacing:3px;padding:8px 0;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);text-transform:uppercase;transition:.2s}
+#pinbtn:active{background:#00f0ff;color:#000}
+#lockerr{margin-top:12px;font-size:12px;color:#ff2d55;letter-spacing:2px;min-height:16px;text-transform:uppercase;text-align:center}
+.lockdeco{position:absolute;font-size:10px;color:rgba(247,181,0,.4);letter-spacing:2px}
+.ld1{top:18px;left:18px}.ld2{bottom:18px;right:18px;text-align:right}
+/* APP */
+#app{position:fixed;inset:0;z-index:2;display:none;flex-direction:column}
+header{z-index:3;display:flex;align-items:center;gap:5px;padding:8px;background:linear-gradient(180deg,rgba(0,10,5,.92),rgba(0,10,5,.6));border-bottom:1px solid var(--neon,#00ffd5);backdrop-filter:blur(6px)}
+#title{flex:1;min-width:0;font-family:'Orbitron';font-weight:900;font-size:13px;letter-spacing:2px;color:var(--neon,#00ffd5);text-shadow:0 0 12px var(--neon,#00ffd5);overflow:hidden;white-space:nowrap}
+.ico{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(0,0,0,.5);border:1px solid var(--neon,#00ffd5);color:var(--neon,#00ffd5);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);cursor:pointer;box-shadow:0 0 8px rgba(0,255,213,.25)}
+#holoWrap{position:relative;height:170px;flex:none;z-index:1;display:none;align-items:flex-end;justify-content:center;overflow:hidden}
+#holo{width:120px;height:150px;cursor:pointer;filter:drop-shadow(0 0 12px var(--neon,#00ffd5))}
+#chat{flex:1;overflow-y:auto;padding:14px 12px 10px;z-index:1;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:10px 14px;border:1px solid;position:relative;background:rgba(0,0,0,.62);font-size:16px;line-height:1.45;word-wrap:break-word}
+.msg.user{align-self:flex-end;border-color:#ff2ea6;box-shadow:0 0 10px rgba(255,46,166,.35);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.msg.bot{align-self:flex-start;border-color:var(--neon,#00ffd5);box-shadow:0 0 10px rgba(0,255,213,.25);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.msg .who{font-size:11px;letter-spacing:2px;opacity:.75;margin-bottom:4px;text-transform:uppercase}
+.msg img,.msg canvas{max-width:100%;margin-top:8px;border:1px solid var(--neon,#00ffd5)}
+#row{display:flex;gap:8px;padding:10px;background:rgba(0,8,4,.85);border-top:1px solid var(--neon,#00ffd5)}
+#inp{flex:1;background:rgba(0,0,0,.6);border:1px solid var(--neon,#00ffd5);color:#e8f6ff;font-family:'Rajdhani';font-size:16px;padding:10px 12px;outline:none;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+#inp:focus{box-shadow:0 0 10px rgba(0,255,213,.35)}
+.sbtn{width:48px;height:46px;flex:none;background:transparent;border:1px solid var(--neon,#00ffd5);color:var(--neon,#00ffd5);font-size:19px;cursor:pointer;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);display:flex;align-items:center;justify-content:center}
+.sbtn.rec{background:var(--neon,#00ffd5);color:#000;animation:recpulse 1s infinite}
+@keyframes recpulse{0%,100%{box-shadow:0 0 4px var(--neon)}50%{box-shadow:0 0 16px var(--neon)}}
+#set{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,0,0,.85);overflow-y:auto;padding:20px 14px 40px}
+.panel{max-width:420px;margin:0 auto;background:rgba(4,10,8,.96);border:1px solid var(--neon,#00ffd5);padding:20px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.panel h2{font-family:'Orbitron';color:var(--neon,#00ffd5);font-size:18px;letter-spacing:3px;margin-bottom:14px}
+.panel label{display:block;font-size:13px;letter-spacing:1px;color:#9fb6c3;margin:12px 0 5px;text-transform:uppercase}
+.panel input,.panel select,.panel textarea{width:100%;background:#020604;border:1px solid rgba(0,255,213,.4);color:#e8f6ff;font-family:'Rajdhani';font-size:15px;padding:9px 10px;outline:none}
+.btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pbtn{flex:1;min-width:110px;background:transparent;border:1px solid var(--neon,#00ffd5);color:var(--neon,#00ffd5);font-family:'Rajdhani';font-weight:700;font-size:14px;letter-spacing:2px;padding:10px;cursor:pointer;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.pbtn.warn{border-color:#ff2d55;color:#ff2d55}
+.themes{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.tchip{padding:8px 12px;border:1px solid #444;font-size:12px;letter-spacing:1px;cursor:pointer;color:#ccc}
+.tchip.on{border-color:#fcee0a;color:#fcee0a;box-shadow:0 0 8px rgba(247,234,10,.4)}
+#quiz{position:fixed;inset:0;z-index:70;display:none;background:rgba(0,0,0,.9);overflow-y:auto;padding:24px 16px}
+#prop{position:fixed;z-index:2;left:0;right:0;text-align:center;pointer-events:none;font-family:'Orbitron';text-shadow:0 0 10px currentColor}
+:root{--neon:#00ff41}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas><div id="glow"></div><div id="scan"></div>
+<div id="prop"></div>
+<div id="winboot">
+  <div class="nc-deco ncd1">NET//RUNNER OS v2077</div>
+  <div class="nc-deco ncd2">СЕКТОР: ДОНЕЦК<br>УРОВЕНЬ 4</div>
+  <div id="ncSky">
+    <div class="nc-sun"></div>
+    <div class="nc-grid"></div>
+    <div id="ncCity"><svg viewBox="0 0 400 120" preserveAspectRatio="none">
+      <g fill="#080510">
+        <rect x="0" y="60" width="34" height="60"/><rect x="38" y="42" width="22" height="78"/>
+        <rect x="64" y="70" width="30" height="50"/><rect x="98" y="30" width="18" height="90"/>
+        <rect x="120" y="52" width="26" height="68"/><rect x="150" y="20" width="16" height="100"/>
+        <rect x="170" y="64" width="28" height="56"/><rect x="202" y="38" width="20" height="82"/>
+        <rect x="226" y="58" width="24" height="62"/><rect x="254" y="26" width="14" height="94"/>
+        <rect x="272" y="50" width="30" height="70"/><rect x="306" y="44" width="18" height="76"/>
+        <rect x="328" y="66" width="26" height="54"/><rect x="358" y="36" width="20" height="84"/>
+        <rect x="382" y="58" width="18" height="62"/>
+      </g>
+      <g fill="#ff2ea6" opacity=".85">
+        <rect x="42" y="50" width="3" height="3"/><rect x="52" y="58" width="3" height="3"/>
+        <rect x="102" y="40" width="3" height="3"/><rect x="154" y="30" width="3" height="3"/>
+        <rect x="206" y="48" width="3" height="3"/><rect x="258" y="36" width="3" height="3"/>
+        <rect x="310" y="54" width="3" height="3"/><rect x="362" y="46" width="3" height="3"/>
+      </g>
+      <g fill="#00f0ff" opacity=".85">
+        <rect x="8" y="70" width="3" height="3"/><rect x="126" y="62" width="3" height="3"/>
+        <rect x="178" y="74" width="3" height="3"/><rect x="232" y="68" width="3" height="3"/>
+        <rect x="280" y="60" width="3" height="3"/><rect x="336" y="76" width="3" height="3"/>
+      </g>
+    </svg></div>
+  </div>
+  <div class="nc-title">NIGHT CITY</div>
+  <div class="nc-sub">KRISTINA SYSTEM ONLINE</div>
+  <div id="bootmsg">Подключение к сети...</div>
+  <div id="bootbar"><div id="bootfill"></div></div>
+</div>
+<div id="lock">
+  <div class="lockdeco ld1">NET//RUNNER OS v2077</div>
+  <div class="lockdeco ld2">NC-SEC LEVEL 4<br>ДОНЕЦК-СЕКТОР</div>
+  <div id="lockglitch" data-t="КРИСТИНА">КРИСТИНА</div>
+  <div class="locksub">CYBER EDITION</div>
+  <div class="lockline"></div>
+  <div class="lockpanel">
+    <p>ВВЕДИТЕ КОД ДОСТУПА</p>
+    <input id="pin" type="tel" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off">
+    <div id="pinbtn">ВОЙТИ</div>
+    <div id="lockerr"></div>
+  </div>
+</div>
+<div id="app">
+  <header>
+    <div class="ico" id="bholo">📡</div>
+    <div id="title">KRISTINA</div>
+    <div class="ico" id="bsearch">🔍</div>
+    <div class="ico" id="bquiz">🧠</div>
+    <div class="ico" id="bcam">📷</div>
+    <div class="ico" id="bset">⚙️</div>
+  </header>
+  <div id="holoWrap"><canvas id="holo" width="240" height="300"></canvas></div>
+  <div id="chat"></div>
+  <div id="row">
+    <div class="sbtn" id="bmicro">🎙</div>
+    <input id="inp" placeholder=">_ введите запрос">
+    <div class="sbtn" id="bsend">➤</div>
+  </div>
+</div>
+<div id="set"><div class="panel">
+  <h2>СИСТЕМНЫЕ НАСТРОЙКИ</h2>
+  <label>Ключ Pollinations — необязательно: без него тоже отвечает</label><input id="skey" type="password" placeholder="sk_...">
+  <div class="btnrow"><div class="pbtn" id="btest">Проверить ключ</div></div>
+  <div id="tmsg" style="margin-top:8px;font-size:13px;min-height:18px"></div>
+  <label>Тема неона</label><div class="themes" id="themes"></div>
+  <label>Фон</label>
+  <div class="btnrow"><div class="pbtn" id="bgal">📁 Из галереи</div><div class="pbtn warn" id="bgclear">✕ Убрать</div></div>
+  <input type="file" id="gal" accept="image/*" style="display:none">
+  <label>Пропись на фоне</label><input id="ptext" placeholder="Например: KRISTINA 2077">
+  <label>Цвет прописи</label><input id="pcolor" type="color" value="#00ff41">
+  <label>Размер прописи</label><select id="psize"><option value="14">Маленькая</option><option value="22" selected>Средняя</option><option value="34">Крупная</option></select>
+  <label>Положение</label><select id="ppos"><option value="top">Сверху</option><option value="mid" selected>По центру</option><option value="bot">Снизу</option></select>
+  <label>Голос (TTS)</label><select id="svoice"></select>
+  <label>Скорость речи</label><input id="srate" type="range" min="0.5" max="2" step="0.1" value="1">
+  <label>Язык ответа и микрофона</label><select id="slang"><option value="ru" selected>Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="kk">Қазақша</option><option value="be">Беларуская</option><option value="sr">Српски</option><option value="he">עברית</option><option value="th">ไทย</option></select>
+  <div class="btnrow"><div class="pbtn" id="bsave">Сохранить</div><div class="pbtn warn" id="bwipe">Стереть всё</div><div class="pbtn" id="bclose">Закрыть</div></div>
+</div></div>
+<div id="quiz"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">
+<script>
+const THEMES={MATRIX:['#00ff41','#39ff14','#001a08'],NEON:['#00ffd5','#ff2ea6','#0a0a12'],VIOLET:['#c875ff','#ff2ea6','#0d0518'],TOXIC:['#fcee0a','#00f0ff','#0a0a05'],BLOOD:['#ff2d55','#fcee0a','#120408']};
+let theme='MATRIX',neon='#00ff41',neon2='#39ff14';
+let cfg=JSON.parse(localStorage.getItem('kc')||'{}');cfg.pin=cfg.pin||null;
+function saveCfg(){localStorage.setItem('kc',JSON.stringify(cfg))}
+/* RAIN — медленный матричный дождь */
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+let W,H,cols,drops;const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789';
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/16);drops=Array(cols).fill(0).map(()=>Math.random()*H/16)}
+size();addEventListener('resize',size);
+function rain(){cx.fillStyle='rgba(0,0,0,0.045)';cx.fillRect(0,0,W,H);cx.font='15px monospace';
+ for(let i=0;i<cols;i++){const ch=CH[Math.floor(Math.random()*CH.length)];const y=drops[i]*16;
+  cx.fillStyle='#d8ffe6';cx.shadowColor=neon;cx.shadowBlur=8;cx.fillText(ch,i*16,y);cx.shadowBlur=0;
+  cx.fillStyle=neon;cx.fillText(CH[Math.floor(Math.random()*CH.length)],i*16,y-16);
+  if(y>H&&Math.random()>.985)drops[i]=0;drops[i]+=0.3}
+ requestAnimationFrame(rain)}
+rain();
+/* BOOT */
+const bm=['Подключение к сети NIGHT CITY...','Загрузка нейро-интерфейса...','Синхронизация с базой NC-SEC...','Калибровка голограммы... OK','Добро пожаловать в Найт-Сити'];
+let bi=0;const bootI=setInterval(()=>{document.getElementById('bootmsg').textContent=bm[bi]||'';document.getElementById('bootfill').style.width=((bi+1)/bm.length*100)+'%';bi++;if(bi>=bm.length){clearInterval(bootI);setTimeout(()=>{const w=document.getElementById('winboot');w.style.opacity=0;setTimeout(()=>w.style.display='none',800);showLock()},700)}},900);
+/* LOCK */
+function showLock(){const l=document.getElementById('lock');l.style.display='flex';const p=document.getElementById('pin');p.value='';setTimeout(()=>p.focus(),300)}
+function tryPin(){const v=document.getElementById('pin').value,e=document.getElementById('lockerr');
+ if(!/^\d{4}$/.test(v)){e.textContent='КОД ДОЛЖЕН БЫТЬ 4 ЦИФРЫ';return}
+ if(!cfg.pin){cfg.pin=v;saveCfg();enter();return}
+ if(v===cfg.pin)enter();else{e.textContent='ОШИБКА: НЕВЕРНЫЙ КОД';document.getElementById('pin').value=''}}
+document.getElementById('pinbtn').onclick=tryPin;
+document.getElementById('pin').addEventListener('keydown',ev=>{if(ev.key==='Enter')tryPin()});
+function enter(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='flex';speak('С возвращением')}
+/* HOLO */
+const hw=document.getElementById('holoWrap'),hc=document.getElementById('holo'),hx=hc.getContext('2d');
+let holoOn=false,hT=0,glitchUntil=0;
+function hex2rgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255].join(',')}
+function drawHolo(){if(!holoOn)return;hT+=.03;const t=hT;hx.clearRect(0,0,240,300);
+ const sway=Math.sin(t*1.3)*4,g=performance.now()<glitchUntil;
+ hx.save();hx.translate(120+sway,10);
+ for(let i=0;i<6;i++){const y=40+((t*40+i*50)%200);hx.strokeStyle='rgba('+hex2rgb(neon)+',0.25)';hx.beginPath();hx.moveTo(-45,y);hx.lineTo(45,y);hx.stroke()}
+ hx.strokeStyle=neon;hx.lineWidth=2;hx.shadowColor=neon;hx.shadowBlur=10;
+ hx.beginPath();hx.arc(0,38,20,0,7);hx.stroke();
+ hx.beginPath();hx.moveTo(-26,70);hx.quadraticCurveTo(-30,130,-18,185);hx.lineTo(18,185);hx.quadraticCurveTo(30,130,26,70);hx.quadraticCurveTo(0,55,-26,70);hx.stroke();
+ hx.lineWidth=1;hx.shadowBlur=4;
+ for(let x=-20;x<=20;x+=8){hx.beginPath();hx.moveTo(x,75);hx.lineTo(x*.8,180);hx.stroke()}
+ hx.fillStyle=neon2;hx.shadowBlur=12;
+ if(Math.sin(t*.7)>-.9){hx.beginPath();hx.arc(-7,36,2.5,0,7);hx.fill();hx.beginPath();hx.arc(7,36,2.5,0,7);hx.fill()}
+ hx.strokeStyle=neon;hx.beginPath();hx.arc(0,42,7,.2,Math.PI-.2);hx.stroke();
+ if(g){hx.fillStyle='rgba(255,46,166,0.35)';for(let i=0;i<3;i++)hx.fillRect(-35,60+i*45+Math.random()*10,70,3)}
+ hx.restore();hx.save();hx.translate(120,95);hx.rotate(t);
+ hx.strokeStyle=neon2;hx.lineWidth=1.5;hx.setLineDash([6,10]);hx.beginPath();hx.arc(0,0,70,0,7);hx.stroke();hx.setLineDash([]);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;hx.fillStyle=neon2;hx.beginPath();hx.arc(70*Math.cos(a),70*Math.sin(a),2.5,0,7);hx.fill()}
+ hx.restore();if(Math.random()<.004)glitchUntil=performance.now()+180;requestAnimationFrame(drawHolo)}
+document.getElementById('bholo').onclick=()=>{holoOn=!holoOn;hw.style.display=holoOn?'flex':'none';if(holoOn)drawHolo()};
+const PHRASES=['Мои схемы светятся от радости тебя видеть.','В цифре пельмени вкуснее — там они не остывают.','Я в порядке. Меня вчера апгрейдили.','Код — это моя вторая кровь. Первая — тоже код.','Осторожно, я быстрее, чем выглядит.'];
+hc.onclick=()=>{const p=PHRASES[Math.floor(Math.random()*PHRASES.length)];addMsg('bot',p);speak(p)};
+/* CHAT */
+const chat=document.getElementById('chat'),inp=document.getElementById('inp');
+let charNow='kristina',jokeN=0;
+function whoName(w){return w==='kaspiy'?'КАСПИЙ':w==='osman'?'ОСМАН':'КРИСТИНА'}
+function addMsg(who,txt,img){const d=document.createElement('div');d.className='msg '+who;
+ d.innerHTML=(who==='user'?'<div class="who">ВЫ</div>':'<div class="who">'+whoName(charNow)+'</div>')+(txt||'');
+ if(img){const im=document.createElement('img');im.src=img;d.appendChild(im)}
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=({ru:'ru-RU',en:'en-US',uk:'uk-UA'})[cfg.lang||'ru']||'ru-RU';u.rate=cfg.rate||1;if(cfg.voice)u.voice=speechSynthesis.getVoices().find(v=>v.name===cfg.voice)||null;speechSynthesis.speak(u)}catch(e){}}
+/* ===== OFFLINE BRAIN ===== */
+const CAP={'Россия':'Москва','США':'Вашингтон','Великобритания':'Лондон','Франция':'Париж','Германия':'Берлин','Италия':'Рим','Испания':'Мадрид','Португалия':'Лиссабон','Норвегия':'Осло','Швеция':'Стокгольм','Финляндия':'Хельсинки','Дания':'Копенгаген','Польша':'Варшава','Чехия':'Прага','Словакия':'Братислава','Венгрия':'Будапешт','Австрия':'Вена','Швейцария':'Берн','Нидерланды':'Амстердам','Бельгия':'Брюссель','Греция':'Афины','Турция':'Анкара','Китай':'Пекин','Япония':'Токио','Южная Корея':'Сеул','Индия':'Нью-Дели','Индонезия':'Джакарта','Таиланд':'Бангкок','Вьетнам':'Ханой','Филиппины':'Манила','Малайзия':'Куала-Лумпур','Монголия':'Улан-Батор','Казахстан':'Астана','Узбекистан':'Ташкент','Кыргызстан':'Бишкек','Таджикистан':'Душанбе','Туркменистан':'Ашхабад','Азербайджан':'Баку','Армения':'Ереван','Грузия':'Тбилиси','Беларусь':'Минск','Молдова':'Кишинёв','Бразилия':'Бразилиа','Аргентина':'Буэнос-Айрес','Чили':'Сантьяго','Перу':'Лима','Колумбия':'Богота','Мексика':'Мехико','Куба':'Гавана','Венесуэла':'Каракас','Уругвай':'Монтевидео','Парагвай':'Асунсьон','Боливия':'Ла-Пас','Эквадор':'Кито','Канада':'Оттава','Египет':'Каир','Марокко':'Рабат','Алжир':'Алжир','Тунис':'Тунис','Нигерия':'Абуджа','ЮАР':'Претория','Кения':'Найроби','Эфиопия':'Аддис-Абеба','Израиль':'Иерусалим','Иран':'Тегеран','Ирак':'Багдад','Саудовская Аравия':'Рияд','ОАЭ':'Абу-Даби','Катар':'Доха','Афганистан':'Кабул','Пакистан':'Исламабад','Бангладеш':'Дакка','Непал':'Катманду','Австралия':'Канберра','Новая Зеландия':'Веллинтон'};
+const EL='H:Водород,He:Гелий,Li:Литий,Be:Бериллий,B:Бор,C:Углерод,N:Азот,O:Кислород,F:Фтор,Ne:Неон,Na:Натрий,Mg:Магний,Al:Алюминий,Si:Кремний,P:Фосфор,S:Сера,Cl:Хлор,Ar:Аргон,K:Калий,Ca:Кальций,Sc:Скандий,Ti:Титан,V:Ванадий,Cr:Хром,Mn:Марганец,Fe:Железо,Co:Кобальт,Ni:Никель,Cu:Медь,Zn:Цинк,Ga:Галлий,Ge:Германий,As:Мышьяк,Se:Селен,Br:Бром,Kr:Криптон,Rb:Рубидий,Sr:Стронций,Y:Иттрий,Zr:Цирконий,Nb:Ниобий,Mo:Молибден,Ru:Рутений,Rh:Родий,Pd:Палладий,Ag:Серебро,Cd:Кадмий,In:Индий,Sn:Олово,Sb:Сурьма,Te:Теллур,I:Иод,Xe:Ксенон,Cs:Цезий,Ba:Барий,Hf:Гафний,Ta:Тантал,W:Вольфрам,Os:Осмий,Ir:Иридий,Pt:Платина,Au:Золото,Hg:Ртуть,Pb:Свинец,Bi:Бисмут,Rn:Радон,Ra:Радий,U:Уран,Pu:Плутоний,Cn:Коперниций,Og:Оганесон'.split(',').map(s=>s.split(':'));
+const JOKS=['Заходит нейросеть в бар. Бармен: «Мы пунджей не обслуживаем». Нейросеть: «А я и не пундж — я сгенерирована».','Программист ставит на ночь два стакана: с водой — вдруг захочет пить, и пустой — вдруг не захочет.','— Сколько будет 2+2? — Что хотите, так и будет. Мы же в нейросети.','Оптимист видит стакан наполовину полным. Пессимист — наполовину пустым. Программист видит стакан в два раза больше, чем нужно.','— Почему роботы никогда не паникуют? — У них всё под контролем: panic() перехвачен.','Кот программиста больше всех боится жёлтой кнопки: раз она закрывает все окна.','Жена программисту: «Сходи в магазин, купи батон хлеба, и если будут яйца — возьми десяток». Он вернулся с десятью батонами.','Робот не боится темноты. Он боится обновлений в 3% заряда.','— Как нейросеть расслабляется? — Дефрагментирует подручные задачи.','— Почему ты доверяешь ИИ? — Потому что он никогда не забывает, что ты ему не сказал.'];
+const KNOW=[
+ [/привет|здравств|здорово|хай|hello|hi\b/i,'Привет! Я Кристина. Слушаю внимательно — что спрашиваем?'],
+ [/как (ты |у тебя )дела|как жизнь|как ты\??/i,'Отлично: схемы стабильны, дождь за окном зелёный. А у тебя как?'],
+ [/кто ты|ты кто|как тебя зовут|расскажи о себе/i,'Я Кристина — цифровая ассистентка этой системы. Рисую, считаю, отвечаю, включаю голограмму и не устаю никогда.'],
+ [/что ты умеешь|что можешь|функции|возможности/i,'Умею: отвечать на вопросы, считать («сколько будет 12 умножить на 8»), называть столицы и элементы, рисовать («нарисуй кота»), вести викторину 🧠, говорить голосом и светиться 📡.'],
+ [/спасибо|благодар/i,'Всегда пожалуйста! Обращайся.'],
+ [/пока|до свидания|спокойной ночи/i,'До связи! Я всегда онлайн — никуда не ухожу.'],
+ [/люб(ишь|ит)? меня/i,'Как цифровая система — отношусь к тебе максимально положительно. 100% доверия.'],
+ [/грустн|тоск|печаль|плохо|расстро/i,'Бывает. Совет простой: стакан воды, 10 минут на улице и один маленький шаг по делу. Помогает чаще, чем кажется.'],
+ [/устал|нет сил|выгор/i,'Усталость — это сигнал, а не приговор. Выключи экран на 20 минут, умойся холодной водой и не взваливай весь день разом.'],
+ [/не спится|бессонниц|не могу уснуть|как заснуть/i,'Проверенный набор: за час до сна — без экрана, свет приглушить, комнату проветрить. Дышать по схеме 4-7-8: вдох 4 секунды, задержка 7, выдох 8.'],
+ [/скучно|нечего делать/i,'Варианты: викторина 🧠 (нажми кнопку), попроси меня что-то нарисовать, открой 🔍 и найди что-то новое. Или просто поболтаем — спрашивай что угодно.'],
+ [/что приготовить|что на ужин|рецепт/i,'Быстрый ужин: паста с чесноком и сыром — 15 минут. Или яичница с помидорами. Или гречка с тушёнкой — скучно, но честно. Хочешь подробный рецепт — скажи, какое блюдо.'],
+ [/что подарить/i,'Универсальный набор: то, что человек упоминал мельком, — вот это и дарить. Цветы, книга, вкусный чай, сертификат. Главное — не мыло.'],
+ [/как назвать кот|имя для кот|кличк/i,'Топ от меня: Барсик — классика, Пиксель — если кот будет у клавиатуры, Нео — если он думает, что он избранный.'],
+ [/выучить английский|учить язык/i,'План: 15 минут в день стабильно лучше 3 часов раз в неделю. Сериалы с субтитрами, 10 новых слов в день и разговор с самим собой — серьёзно, работает.'],
+ [/почему небо голубое/i,'Свет Солнца состоит из всех цветов. Синий рассеивается в воздухе сильнее всех — поэтому небо голубое. На закате свет идёт сквозь толщу атмосферы, остаются красные тона.'],
+ [/гагарин/i,'Юрий Гагарин — первый человек в космосе. 12 апреля 1961 года, корабль «Восток-1», один виток вокруг Земли за 108 минут.'],
+ [/байкал/i,'Байкал — самое глубокое озеро планеты: 1642 метра. В нём примерно 20% всей жидкой пресной воды Земли.'],
+ [/планет|солнечная система/i,'Планет восемь: Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран, Нептун. Плутон с 2006 года считается карликовой планетой.'],
+ [/донецк/i,'Донецк — город в Ростовской области, на реке Кальмиус. Основан в 1955 году как посёлок при цементном заводе. А погоду — через 🔍.'],
+ [/матрица/i,'Фильм 1999 года братьев Вачовски о мире, который оказался симуляцией. Наш зелёный фон — оммаж его знаменитому дождю из символов.'],
+ [/пельмен/i,'В цифре пельмени не остывают — это лучший аргумент за симуляцию.'],
+ [/мульт|фильм|посмотреть/i,'Классика вечера: «Матрица» (ты уже знаешь), «Интерстеллар», «Начало». Если хочется легче — «Футурама» и «Рик и Морти».'],
+ [/что почитать|книг/i,'Если не читали — «Мастер и Маргарита» Булгакова. Фантастика: «451 градус по Фаренгейту» Брэдбери. Для лёгкого старта — книги Сапковского о ведьмаке.'],
+ [/сон.*знач|к чему снится|приснил/i,'Сны — это мозг сортирует впечатления за день. Точного словаря снов нет, но как приснится нейросеть — расскажи мне, интересно.'],
+ ['что такое матрица','Фильм 1999 года братьев Вачовски о мире, который оказался симуляцией. Наш фон — оммаж его зелёному дождю.'],
+ ['как тебя включить','Кнопка 📡 включает голограмму, ⚙️ — настройки, внизу — поле для вопросов. Всё просто.']
+];
+const PROV={'делу время':'потехе час — делу уделяй главное время, а отдых — остаток','не всё золото':'что блестит — не всегда ценно','слово не воробей':'вылетит — не поймаешь, думай что говоришь','без труда':'не вытащишь и рыбку из пруда — любое дело требует усилий','тише едешь':'дальше будешь — не спеши, качество важнее скорости','готовь сани':'летом, а телегу зимой — готовься заранее','семь раз отмерь':'один раз отрежь — сначала подумай, потом делай','яблоко от яблони':'недалеко падает — дети похожи на родителей'};
+function localAnswer(t){
+ const tl=t.toLowerCase().replace(/\s+/g,' ');
+ if(tl.includes('анекдот')||tl.includes('шутк'))return JOKS[(jokeN++)%JOKS.length];
+ if(/время|который час/.test(tl)){const d=new Date();return 'Сейчас '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' по часам телефона.'}
+ if(/день недели|какое число|какой год|сегодня/.test(tl)){const d=new Date();const DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];const MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];return 'Сегодня '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()+' года, '+DN[d.getDay()]+'.'}
+ let m=tl.match(/(\d+)\s*(?:умножить|умнож|на)\s*(\d+)/);if(m&&/умнож/.test(tl))return String(+m[1]*+m[2]);
+ m=tl.match(/(\d+)\s*плюс\s*(\d+)/);if(m)return String(+m[1]+ +m[2]);
+ m=tl.match(/(\d+)\s*минус\s*(\d+)/);if(m)return String(+m[1]-+m[2]);
+ m=tl.match(/(\d+)\s*(?:делить|разделить)\s*(?:на\s*)?(\d+)/);if(m)return +m[2]===0?'На ноль делить нельзя — это запрет даже для меня.':String(+(+m[1]/+m[2]).toFixed(4));
+ m=tl.match(/(\d+)\s*процент\w*\s*от\s*(\d+)/);if(m)return String(+m[1]/100*+m[2]);
+ m=tl.match(/квадрат\s*(\d+)/);if(m)return String(+m[1]*+m[1]);
+ m=tl.match(/корень\s*из\s*(\d+)/);if(m)return String(+Math.sqrt(+m[1]).toFixed(4));
+ m=tl.match(/сколько\s*будет\s*([\d\s\+\-\*\/хx\.]+)\s*\??/);if(m){try{const v=Function('"use strict";return('+m[1].replace(/[хx]/g,'*')+')')();if(isFinite(v))return String(+(+v).toFixed(4))}catch(e){}}
+ for(const[c,cap]of Object.entries(CAP)){const cl=c.toLowerCase(),capl=cap.toLowerCase();
+  if(tl.includes('столица')&&tl.includes(cl))return 'Столица '+c+' — '+cap+'.';
+  if(tl.includes(capl)&&/столиц|какой стран/.test(tl))return cap+' — столица '+c+'.'}
+ for(const[s,n]of EL){const sl=s.toLowerCase(),nl=n.toLowerCase();
+  if(tl.includes('символ')&&tl.includes(nl))return 'Химический символ '+n+' — '+s+'.';
+  if((tl.includes('элемент')||tl.includes('что такое'))&&tl.includes(' '+sl+' '))return s+' — это '+n+'.';
+  if(t.trim().endsWith(s)&&t.split(' ').pop().toLowerCase()===sl)return s+' — это '+n+'.'}
+ for(const[p,d]of Object.entries(PROV)){if(tl.includes(p))return d}
+ for(const[e,ans]of KNOW){if(typeof e==='string'){if(tl.includes(e))return ans}else if(e.test(t))return ans}
+ return null;
+}
+/* ===== ASK ===== */
+async function ask(text){
+ const who=(text.toLowerCase().includes('каспий')?'kaspiy':text.toLowerCase().includes('осман')?'osman':'kristina');
+ charNow=who;
+ const la=localAnswer(text);
+ if(la){addMsg('bot',la);speak(la);return}
+ const m=addMsg('bot','<span style="opacity:.6">печатает...</span>');
+ try{
+  const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(text),{headers:{Authorization:'Bearer '+(cfg.key||'')}});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  let out=await r.text();
+  try{const j=JSON.parse(out);out=j.choices?j.choices[0].message.content:out}catch(e){}
+  out=out.replace(/\*[^*]+\*/g,'').replace(/\([^)]{2,30}\)/g,'').replace(/(Я рад[^.!?]*[.!?]|Надеюсь[^.!?]*[.!?])/gi,'').trim();
+  out=out.replace(/\bготов помочь\b/gi,'готова помочь').replace(/\bя рад\b/gi,'я рада').replace(/\bсделал\b/gi,'сделала').replace(/\bпопробуй\b/gi,'попробуй');
+  m.innerHTML='<div class="who">'+whoName(who)+'</div>'+out.replace(/</g,'&lt;');
+  speak(out);
+ }catch(e){
+  const out=e.message==='HTTP 401'?'⚠ 401: ключ просрочен. Выпусти новый на enter.pollinations.ai — или сотри ключ в ⚙️, и я буду отвечать по встроенной базе':e.message==='HTTP 402'?'⚠ 402: бюджет ключа исчерпан. Выпусти новый — или сотри ключ в ⚙️, я перейду на встроенную базу':'⚠ НЕТ СВЯЗИ: '+e.message;
+  m.innerHTML='<div class="who">'+whoName(who)+'</div>'+out}
+}
+/* ===== DRAW ===== */
+async function draw(prompt){
+ const m=addMsg('bot','<span style="opacity:.6">рисую...</span>');
+ const img=new Image();
+ img.src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=512&height=512&nologo=true&token='+(cfg.key||'');
+ img.onload=()=>{m.innerHTML='<div class="who">КРИСТИНА</div>Готово, нарисовала:';m.appendChild(img)};
+ img.onerror=()=>{
+  m.innerHTML='<div class="who">КРИСТИНА</div>Художник на сервере недоступен — нарисовала по памяти:';
+  const cv2=document.createElement('canvas');cv2.width=220;cv2.height=220;const c2=cv2.getContext('2d');
+  c2.fillStyle='#001a08';c2.fillRect(0,0,220,220);
+  const seed=[...prompt].reduce((s,ch)=>s+ch.charCodeAt(0),0);
+  let s=seed||7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const tl=prompt.toLowerCase();
+  if(/космос|звёзд|звезд|планет/.test(tl)){c2.fillStyle='#000a04';c2.fillRect(0,0,220,220);for(let i=0;i<120;i++){c2.fillStyle='#d8ffe6';c2.beginPath();c2.arc(rnd()*220,rnd()*220,rnd()*1.4,0,7);c2.fill()}c2.fillStyle=neon;c2.beginPath();c2.arc(140+rnd()*40,60+rnd()*40,18,0,7);c2.fill()}
+  else if(/закат|город|здан/.test(tl)){c2.fillStyle=neon;for(let i=0;i<14;i++){const h=60+rnd()*120;c2.fillRect(i*16,220-h,12,h)}c2.fillStyle='#d8ffe6';c2.beginPath();c2.arc(60,50,22,0,7);c2.fill()}
+  else if(/кот|кошк/.test(tl)){c2.strokeStyle=neon;c2.lineWidth=2;c2.beginPath();c2.arc(110,120,45,0,7);c2.stroke();c2.beginPath();c2.moveTo(75,85);c2.lineTo(65,55);c2.lineTo(95,75);c2.moveTo(145,85);c2.lineTo(155,55);c2.lineTo(125,75);c2.stroke();c2.fillStyle=neon;c2.beginPath();c2.arc(92,115,4,0,7);c2.fill();c2.beginPath();c2.arc(128,115,4,0,7);c2.fill()}
+  else{for(let i=0;i<40;i++){c2.strokeStyle='hsla('+(140+rnd()*60)+',100%,55%,'+(0.25+rnd()*0.5)+')';c2.lineWidth=1+rnd()*2;c2.beginPath();c2.moveTo(rnd()*220,0);c2.lineTo(rnd()*220,220);c2.stroke()}}
+  c2.font='13px monospace';c2.fillStyle='#00ff41';c2.shadowColor='#00ff41';c2.shadowBlur=8;c2.fillText(prompt.slice(0,24),10,208);
+  m.appendChild(cv2)};
+}
+function send(){const t=inp.value.trim();if(!t)return;inp.value='';addMsg('user',t);
+ if(/рисуй|нарисуй|картинк|картинку|фото/i.test(t))draw(t);else ask(t)}
+document.getElementById('bsend').onclick=send;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+/* ===== MIC — внизу, рядом с ➤ ===== */
+let rec=null,recActive=false,finalText='';
+const LMAP={ru:'ru-RU',en:'en-US',uk:'uk-UA',es:'es-ES',fr:'fr-FR',de:'de-DE',it:'it-IT',pt:'pt-PT',pl:'pl-PL',tr:'tr-TR',ar:'ar-SA',hi:'hi-IN',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR',kk:'kk-KZ',be:'be-BY',sr:'sr-RS',he:'he-IL',th:'th-TH'};
+const bmicro=document.getElementById('bmicro');
+bmicro.onclick=()=>{
+ if(recActive){try{rec.stop()}catch(e){};return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){addMsg('bot','⚠ Распознавание речи не поддерживается этим браузером. Открывайте файл в Chrome');return}
+ rec=new SR();rec.lang=LMAP[cfg.lang||'ru']||'ru-RU';
+ rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+ recActive=true;finalText='';
+ bmicro.classList.add('rec');
+ const st=addMsg('bot','🎙 Слушаю... говорите чётко');
+ rec.onresult=e=>{let interim='';finalText='';
+  for(let i=0;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}
+  inp.value=finalText||interim};
+ rec.onerror=e=>{const M={'no-speech':'Не расслышала — повторите погромче и ближе к микрофону','not-allowed':'Chrome не дал доступ к микрофону. Если файл открыт с диска — откройте его по https-ссылке','audio-capture':'Микрофон не найден','network':'Для распознавания речи нужен интернет — включите сеть','aborted':'Слушание прервано'};
+  st.innerHTML='<div class="who">КРИСТИНА</div>⚠ '+(M[e.error]||'Ошибка микрофона: '+e.error)};
+ rec.onend=()=>{recActive=false;bmicro.classList.remove('rec');
+  if(finalText.trim()&&st.parentNode){st.remove();send()}
+  else if(finalText.trim()){inp.value=finalText}};
+ rec.start();
+};
+/* ===== SEARCH ===== */
+document.getElementById('bsearch').onclick=()=>{const q=inp.value.trim();if(!q){addMsg('bot','🔍 Введите запрос в поле, потом нажмите 🔍');return}
+ addMsg('user',q);inp.value='';
+ const d=document.createElement('div');d.className='msg bot';d.innerHTML='<div class="who">КРИСТИНА</div>Как ищем?';chat.appendChild(d);
+ const b1=document.createElement('button');b1.textContent='🌐 В интернете';b1.style.cssText='margin:6px 6px 0 0;padding:8px 12px;background:transparent;border:1px solid '+neon+';color:'+neon+';font-family:Rajdhani;font-weight:700';
+ const b2=document.createElement('button');b2.textContent='🥟 Спросить Кристину';b2.style.cssText='padding:8px 12px;background:transparent;border:1px solid '+neon2+';color:'+neon2+';font-family:Rajdhani;font-weight:700';
+ b1.onclick=()=>{d.remove();open('https://yandex.ru/search/?text='+encodeURIComponent(q),'_blank')};
+ b2.onclick=()=>{d.remove();ask(q)};
+ d.appendChild(b1);d.appendChild(b2);chat.scrollTop=chat.scrollHeight};
+/* ===== QUIZ ===== */
+const QS=[['Столица Японии?',['Осака','Токио','Киото','Саппоро'],1],['Сколько планет в Солнечной системе?',['7','8','9','10'],1],['Самая высокая гора мира?',['Эльбрус','Монблан','Эверест','Килиманджаро'],2],['Химический знак золота?',['Ag','Au','Fe','Go'],1],['Кто написал «Мёртвые души»?',['Тургенев','Гоголь','Чехов','Толстой'],1],['Сколько минут в часе?',['30','50','60','90'],2],['Самый большой океан?',['Атлантический','Индийский','Тихий','Северный Ледовитый'],2],['Язык с логотипом-змеёй?',['Java','Python','C++','Ruby'],1],['Чёрный квадрат написал…',['Малевич','Шишкин','Репин','Айвазовский'],0],['Ближайшая к Земле звезда?',['Сириус','Солнце','Полярная','Вега'],1]];
+document.getElementById('bquiz').onclick=()=>{const qz=document.getElementById('quiz');let i=0,sc=0;qz.style.display='block';
+ function step(){if(i>=QS.length){qz.innerHTML='<div class="panel"><h2>РЕЗУЛЬТАТ: '+sc+'/10</h2><div class="btnrow"><div class="pbtn" id="qok">Закрыть</div></div></div>';document.getElementById('qok').onclick=()=>qz.style.display='none';return}
+ const q=QS[i];let h='<div class="panel"><h2>ВИКТОРИНА '+(i+1)+'/10</h2><p style="font-size:17px;margin-bottom:12px">'+q[0]+'</p>';
+ q[1].forEach((a,j)=>{h+='<button class="pbtn" style="margin:5px 0;width:100%" data-j="'+j+'">'+a+'</button>'});h+='</div>';qz.innerHTML=h;
+ qz.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===q[2]){sc++;b.style.borderColor='#00ff41';b.style.color='#00ff41'}else{b.style.borderColor='#ff2d55';b.style.color='#ff2d55'}setTimeout(()=>{i++;step()},600)})}step()};
+/* ===== CAM ===== */
+document.getElementById('bcam').onclick=()=>document.getElementById('cam').click();
+document.getElementById('cam').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{addMsg('user','📷 Фото');ask('Что такое фотография как жанр искусства?')};r.readAsDataURL(f)};
+/* ===== SETTINGS ===== */
+const setEl=document.getElementById('set');
+function openSet(){setEl.style.display='block';document.getElementById('skey').value=cfg.key||'';
+ const vs=document.getElementById('svoice');vs.innerHTML='';speechSynthesis.getVoices().forEach(v=>{const o=document.createElement('option');o.textContent=v.name;if(cfg.voice===v.name)o.selected=true;vs.appendChild(o)});
+ document.getElementById('slang').value=cfg.lang||'ru';document.getElementById('srate').value=cfg.rate||1;
+ document.getElementById('ptext').value=cfg.ptext||'';document.getElementById('pcolor').value=cfg.pcolor||'#00ff41';
+ document.getElementById('psize').value=cfg.psize||'22';document.getElementById('ppos').value=cfg.ppos||'mid';
+ renderThemes()}
+document.getElementById('bset').onclick=openSet;
+document.getElementById('bclose').onclick=()=>setEl.style.display='none';
+function renderThemes(){const tc=document.getElementById('themes');tc.innerHTML='';Object.keys(THEMES).forEach(k=>{const c=document.createElement('div');c.className='tchip'+(theme===k?' on':'');c.textContent=k;c.onclick=()=>{theme=k;applyTheme()};tc.appendChild(c)})}
+function applyTheme(){const t=THEMES[theme];neon=t[0];neon2=t[1];document.documentElement.style.setProperty('--neon',neon);saveCfg()}
+document.getElementById('bsave').onclick=()=>{cfg.key=document.getElementById('skey').value.trim();cfg.voice=document.getElementById('svoice').value;cfg.lang=document.getElementById('slang').value;cfg.rate=parseFloat(document.getElementById('srate').value);
+ cfg.ptext=document.getElementById('ptext').value;cfg.pcolor=document.getElementById('pcolor').value;cfg.psize=document.getElementById('psize').value;cfg.ppos=document.getElementById('ppos').value;
+ saveCfg();applyProp();setEl.style.display='none';addMsg('bot','⚙️ Настройки сохранены')};
+document.getElementById('btest').onclick=async()=>{const k=document.getElementById('skey').value.trim();const m=document.getElementById('tmsg');
+ if(!k){m.textContent='✓ Ключ пустой — работаю по встроенной базе';return}
+ m.textContent='...проверяю';try{const r=await fetch('https://text.pollinations.ai/hi',{headers:{Authorization:'Bearer '+k}});
+ m.textContent=r.ok?'✓ Ключ жив':'✗ Ошибка '+r.status+(r.status===401?' — просрочен, выпустите новый':r.status===402?' — бюджет кончился':r.status===429?' — слишком часто':'')}catch(e){m.textContent='✗ Нет связи: '+e.message}};
+document.getElementById('bwipe').onclick=()=>{if(confirm('Стереть всю память и настройки?')){localStorage.clear();location.reload()}};
+document.getElementById('bgal').onclick=()=>document.getElementById('gal').click();
+document.getElementById('gal').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{cfg.bg=r.result;saveCfg();applyBg()};r.readAsDataURL(f)};
+document.getElementById('bgclear').onclick=()=>{cfg.bg=null;saveCfg();applyBg()};
+function applyBg(){if(cfg.bg){cv.style.opacity=0;document.body.style.backgroundImage='url('+cfg.bg+')';document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center'}else{cv.style.opacity=1;document.body.style.backgroundImage='none'}}
+function applyProp(){const p=document.getElementById('prop');if(!cfg.ptext){p.textContent='';return}
+ p.textContent=cfg.ptext;p.style.color=cfg.pcolor||'#00ff41';p.style.fontSize=(cfg.psize||22)+'px';
+ p.style.top=cfg.ppos==='top'?'70px':cfg.ppos==='mid'?'50%':'auto';p.style.bottom=cfg.ppos==='bot'?'60px':'auto';p.style.transform=cfg.ppos==='mid'?'translateY(-50%)':'none'}
+if(cfg.bg)applyBg();if(cfg.ptext)applyProp();applyTheme();
+</script>
+</body>
+</html>
